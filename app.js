@@ -409,81 +409,81 @@ document.querySelector("#role-select").addEventListener("change", (event) => {
   document.querySelector("#role-note").textContent = leadership
     ? `${role}s can review assigned events and configure the approval flow before an event is published.`
     : `${role}s can draft or review assigned events. Only HoD and Principal can change the approval flow.`;
-    document.querySelector("#approval-steps").classList.toggle("leadership-preview", leadership);
-    document.querySelectorAll(".approval-role").forEach((select) => { select.disabled = !leadership; });
-    document.querySelector("#workflow-save").hidden = !leadership;
-    renderDrafts();
+  document.querySelector("#approval-steps").classList.toggle("leadership-preview", leadership);
+  document.querySelectorAll(".approval-role").forEach((select) => { select.disabled = !leadership; });
+  document.querySelector("#workflow-save").hidden = !leadership;
+  renderDrafts();
 });
 
-  document.querySelectorAll(".approval-role").forEach((select) => {
-    select.value = workflow[Number(select.getAttribute("aria-label").match(/\d+/)[0]) - 1];
-    select.addEventListener("change", () => {
-      select.closest("li").querySelector("strong").textContent = select.value;
-    });
+document.querySelectorAll(".approval-role").forEach((select, index) => {
+  select.value = workflow[index] || defaultWorkflow[index];
+  select.addEventListener("change", () => {
+    select.closest("li").querySelector("strong").textContent = select.value;
   });
+});
 
-  function showToast(message) {
-    const toast = document.querySelector("#toast");
-    toast.textContent = message;
-    toast.classList.add("visible");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  toast.textContent = message;
+  toast.classList.add("visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+}
+
+function renderDrafts() {
+  const list = document.querySelector("#draft-list");
+  const role = document.querySelector("#role-select").value;
+  const activeDrafts = drafts.filter((draft) => draft.status !== "published" && draft.status !== "rejected");
+  document.querySelector("#draft-count").textContent = activeDrafts.length;
+  if (!drafts.length) {
+    const empty = document.createElement("p");
+    empty.className = "draft-empty";
+    empty.textContent = "No drafts yet. Start planning something good.";
+    list.replaceChildren(empty);
+    return;
   }
-
-  function renderDrafts() {
-    const list = document.querySelector("#draft-list");
-    const role = document.querySelector("#role-select").value;
-    const activeDrafts = drafts.filter((draft) => draft.status !== "published" && draft.status !== "rejected");
-    document.querySelector("#draft-count").textContent = activeDrafts.length;
-    if (!drafts.length) {
-      const empty = document.createElement("p");
-      empty.className = "draft-empty";
-      empty.textContent = "No drafts yet. Start planning something good.";
-      list.replaceChildren(empty);
-      return;
+  list.replaceChildren(...drafts.map((draft) => {
+    const row = document.createElement("div");
+    row.className = "draft-item";
+    const top = document.createElement("div");
+    top.className = "draft-item-top";
+    const title = document.createElement("span");
+    title.className = "draft-item-title";
+    title.textContent = draft.title;
+    const status = document.createElement("span");
+    status.className = "draft-status";
+    status.textContent = draft.status === "published" ? "PUBLISHED" : draft.status === "rejected" ? "NEEDS CHANGES" : `STEP ${draft.step + 1} / ${draft.approvalSequence.length}`;
+    top.append(title, status);
+    row.append(top);
+    if (draft.status !== "published" && draft.status !== "rejected") {
+      const actions = document.createElement("div");
+      actions.className = "draft-item-actions";
+      const nextRole = draft.approvalSequence[draft.step];
+      const next = document.createElement("small");
+      next.textContent = `Next: ${nextRole}`;
+      const action = document.createElement("button");
+      action.type = "button";
+      action.textContent = role === nextRole ? "Approve" : "Awaiting review";
+      action.disabled = role !== nextRole;
+      action.addEventListener("click", () => {
+        draft.step += 1;
+        if (draft.step >= draft.approvalSequence.length) draft.status = "published";
+        saveStoredValue(draftStorageKey, drafts);
+        renderDrafts();
+        showToast(draft.status === "published" ? `${draft.title} is approved and ready to publish.` : `${role} approved ${draft.title}.`);
+      });
+      actions.append(next, action);
+      row.append(actions);
     }
-    list.replaceChildren(...drafts.map((draft, index) => {
-      const row = document.createElement("div");
-      row.className = "draft-item";
-      const top = document.createElement("div");
-      top.className = "draft-item-top";
-      const title = document.createElement("span");
-      title.className = "draft-item-title";
-      title.textContent = draft.title;
-      const status = document.createElement("span");
-      status.className = "draft-status";
-      status.textContent = draft.status === "published" ? "PUBLISHED" : draft.status === "rejected" ? "NEEDS CHANGES" : `STEP ${draft.step + 1} / ${draft.approvalSequence.length}`;
-      top.append(title, status);
-      row.append(top);
-      if (draft.status !== "published" && draft.status !== "rejected") {
-        const actions = document.createElement("div");
-        actions.className = "draft-item-actions";
-        const nextRole = draft.approvalSequence[draft.step];
-        const next = document.createElement("small");
-        next.textContent = `Next: ${nextRole}`;
-        const action = document.createElement("button");
-        action.type = "button";
-        action.textContent = role === nextRole ? "Approve" : "Awaiting review";
-        action.disabled = role !== nextRole;
-        action.addEventListener("click", () => {
-          draft.step += 1;
-          if (draft.step >= draft.approvalSequence.length) draft.status = "published";
-          saveStoredValue(draftStorageKey, drafts);
-          renderDrafts();
-          showToast(draft.status === "published" ? `${draft.title} is approved and ready to publish.` : `${role} approved ${draft.title}.`);
-        });
-        actions.append(next, action);
-        row.append(actions);
-      }
-      return row;
-    }));
-  }
+    return row;
+  }));
+}
 
-  document.querySelector("#workflow-save").addEventListener("click", () => {
-    workflow = Array.from(document.querySelectorAll(".approval-role"), (select) => select.value);
-    saveStoredValue(workflowStorageKey, workflow);
-    showToast("Approval flow saved for new event drafts.");
-  });
+document.querySelector("#workflow-save").addEventListener("click", () => {
+  workflow = Array.from(document.querySelectorAll(".approval-role"), (select) => select.value);
+  saveStoredValue(workflowStorageKey, workflow);
+  showToast("Approval flow saved for new event drafts.");
+});
 
 document.querySelector("#event-form").addEventListener("submit", (event) => {
   event.preventDefault();
