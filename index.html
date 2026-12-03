@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <meta
+      name="description"
+      content="Discover what's happening on campus — from expert talks to late-night hackathons."
+    />
+    <title>Gather — Campus, happening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gather home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>gather<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#discover">Discover</a>
+        <a class="nav-link" href="#calendar">Calendar</a>
+        <a class="nav-link" href="#clubs">Clubs</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-button notification-button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="profile-button" aria-label="Your profile">
+          <span class="avatar">A</span>
+          <span class="profile-name">Aarav</span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="discover">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CAMPUS, IN THE LOOP</p>
+          <h1>Good things<br />happen <span>here.</span></h1>
+          <p class="hero-copy">The talks, the late nights, the “you had to be there” moments.<br class="desktop-break" /> Find your next thing on campus.</p>
+          <a class="hero-cta" href="#events">Explore events <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-sun"></div>
+          <div class="art-card art-card-back"><span>MAKE</span><strong>some<br />noise.</strong><i>✳</i></div>
+          <div class="art-card art-card-front"><span>THIS WEEK</span><strong>Be where<br />it happens.</strong><i>↗</i></div>
+          <div class="art-spark spark-one">✳</div>
+          <div class="art-spark spark-two">✦</div>
+          <div class="art-caption">CAMPUS<br />IS CALLING</div>
+        </div>
+        <div class="hero-bottom">
+          <span><span class="pulse"></span><span id="hero-event-count">Events worth showing up for</span></span>
+          <span class="hero-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
+        </div>
+      </section>
+
+      <section class="events-section" id="events">
+        <div class="section-topline">
+          <div>
+            <p class="eyebrow section-eyebrow">THE GOOD STUFF</p>
+            <h2>Find your <span>people.</span></h2>
+          </div>
+          <button class="manage-link" id="manage-open">
+            <span class="manage-icon">＋</span> Organize an event
+          </button>
+        </div>
+
+        <div class="event-controls" id="calendar">
+          <div class="event-tabs" role="tablist" aria-label="Filter events by date">
+            <button class="event-tab active" role="tab" aria-selected="true" data-period="upcoming">Upcoming <span class="tab-count" id="upcoming-count">0</span></button>
+            <button class="event-tab" role="tab" aria-selected="false" data-period="happening">Happening now</button>
+            <button class="event-tab" role="tab" aria-selected="false" data-period="past">Past events</button>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+            <input id="event-search" type="search" placeholder="Find your next thing" aria-label="Search events" />
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+
+        <div class="category-row" id="clubs" aria-label="Filter by event category">
+          <button class="category-chip active" data-category="all">Everything <span>✳</span></button>
+          <button class="category-chip" data-category="Talks">Talks &amp; ideas</button>
+          <button class="category-chip" data-category="Workshop">Workshops</button>
+          <button class="category-chip" data-category="Culture">Culture &amp; arts</button>
+          <button class="category-chip" data-category="Tech">Tech &amp; making</button>
+          <button class="category-chip" data-category="Community">Community</button>
+        </div>
+
+        <div class="results-heading">
+          <h3 id="results-title">Coming up <span class="tiny-star">✳</span></h3>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="event-grid" id="event-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span>✳</span>
+          <h3>No events found (yet).</h3>
+          <p>Try a different search or category. The best things are still ahead.</p>
+          <button class="text-button" id="clear-filters">Clear filters</button>
+        </div>
+        <button class="load-more" id="show-all">See all events <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <section class="closing-banner">
+        <div class="closing-sticker" aria-hidden="true">✳</div>
+        <div>
+          <p class="eyebrow">YOU'RE INVITED</p>
+          <h2>Make a little<br /><span>campus history.</span></h2>
+        </div>
+        <button class="closing-cta" id="closing-manage">Bring your idea to life <span aria-hidden="true">↗</span></button>
+        <div class="closing-doodle" aria-hidden="true">✳</div>
+      </section>
+    </main>
+    <footer class="footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>gather<span class="brand-period">.</span></span></a>
+      <span>Demo registration links · Replace with campus URLs</span>
+      <span>GOOD THINGS HAPPEN HERE <span class="footer-star">✳</span></span>
+    </footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="organizer-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+        <div class="modal-heading">
+          <p class="eyebrow">THE PEOPLE BEHIND THE HAPPENING</p>
+          <h2 id="modal-title">Your next big<br /><span>thing starts here.</span></h2>
+          <p>Draft an event, then send it through your campus approval flow.</p>
+        </div>
+        <div class="organizer-content">
+          <form id="event-form" class="event-form">
+            <label>Event name<input name="title" placeholder="e.g. Ideas after dark" required maxlength="70" /></label>
+            <div class="form-pair">
+              <label>Event type
+                <select name="category" required>
+                  <option value="Talks">Talks &amp; ideas</option>
+                  <option value="Workshop">Workshop</option>
+                  <option value="Culture">Culture &amp; arts</option>
+                  <option value="Tech">Tech &amp; making</option>
+                  <option value="Community">Community</option>
+                </select>
+              </label>
+              <label>Date<input name="date" type="date" required /></label>
+            </div>
+            <label>Hosted by<input name="host" placeholder="Club or organizing team" required maxlength="60" /></label>
+            <button class="form-submit" type="submit">Save draft &amp; send for approval <span>↗</span></button>
+            <p class="form-note">Your event stays private until all required approvers sign off.</p>
+            <div class="draft-list-wrap">
+              <div class="draft-list-heading"><strong>Event drafts</strong><span id="draft-count">0</span></div>
+              <div class="draft-list" id="draft-list"><p class="draft-empty">No drafts yet. Start planning something good.</p></div>
+            </div>
+          </form>
+          <aside class="approval-panel">
+            <div class="approval-panel-head">
+              <div><p class="eyebrow">YOUR WORKFLOW</p><h3>Approval flow</h3></div>
+              <span class="settings-badge">SET BY LEADERSHIP</span>
+            </div>
+            <p class="approval-description">HoD and Principal can configure the sign-off sequence for campus events.</p>
+            <ol class="approval-steps" id="approval-steps">
+              <li><span class="step-number">01</span><span class="step-dot"></span><span><strong>Club Head</strong><small>Club / chapter lead</small></span><select class="approval-role" aria-label="First approver"><option selected>Club Head</option><option>Coordinator</option><option>Advisor</option><option>Faculty Coordinator</option><option>HoD</option><option>Principal</option></select></li>
+              <li><span class="step-number">02</span><span class="step-dot"></span><span><strong>Faculty Coordinator</strong><small>Faculty review</small></span><select class="approval-role" aria-label="Second approver"><option>Club Head</option><option>Coordinator</option><option>Advisor</option><option selected>Faculty Coordinator</option><option>HoD</option><option>Principal</option></select></li>
+              <li><span class="step-number">03</span><span class="step-dot"></span><span><strong>HoD</strong><small>Department approval</small></span><select class="approval-role" aria-label="Third approver"><option>Club Head</option><option>Coordinator</option><option>Advisor</option><option>Faculty Coordinator</option><option selected>HoD</option><option>Principal</option></select></li>
+              <li><span class="step-number">04</span><span class="step-dot"></span><span><strong>Principal</strong><small>Final sign-off</small></span><select class="approval-role" aria-label="Final approver"><option>Club Head</option><option>Coordinator</option><option>Advisor</option><option>Faculty Coordinator</option><option>HoD</option><option selected>Principal</option></select></li>
+            </ol>
+            <button class="workflow-save" id="workflow-save" type="button" hidden>Save approval flow</button>
+            <div class="role-control">
+              <label for="role-select">Preview as</label>
+              <select id="role-select">
+                <option>Student</option>
+                <option>Club Head</option>
+                <option>Coordinator</option>
+                <option>Advisor</option>
+                <option>Faculty Coordinator</option>
+                <option>HoD</option>
+                <option>Principal</option>
+              </select>
+            </div>
+            <p class="role-note" id="role-note">Approvers can review assigned events. Only HoD and Principal can change the approval flow.</p>
+          </aside>
+        </div>
+        <div class="draft-toast" id="draft-toast" role="status" hidden></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
